@@ -50,6 +50,25 @@ All actions are logged to a timestamped log file (`nsp-migrate-log_<timestamp>.l
 ./nsp-check.ps1 -Subscription_Id "12345678-1234-1234-1234-123456789012" -Storage_Account_Names "storageaccount1","storageaccount2"
 ```
 
+### Python version
+
+The equivalent Python implementation is [`nsp-check-python.pl`](./nsp-check-python.pl). It uses Azure CLI for authentication and Azure operations; Python 3.9+ and the `resource-graph` Azure CLI extension are required. Sign in with `az login` and ensure the target subscription is accessible before running it.
+
+The `.pl` filename contains Python code, so invoke it with Python:
+
+```sh
+python3 ./nsp-check-python.pl \
+  --subscription-id "12345678-1234-1234-1234-123456789012"
+```
+
+To scan specific Storage Accounts, use comma-separated or space-separated names:
+
+```sh
+python3 ./nsp-check-python.pl \
+  --subscription-id "12345678-1234-1234-1234-123456789012" \
+  --storage-account-names storageaccount1,storageaccount2
+```
+
 ---
 
 ### Output

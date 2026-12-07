@@ -50,6 +50,25 @@ Todas las acciones se registran en un archivo de log con marca de tiempo (`nsp-m
 ./nsp-check.ps1 -Subscription_Id "12345678-1234-1234-1234-123456789012" -Storage_Account_Names "storageaccount1","storageaccount2"
 ```
 
+### Versión de Python
+
+La implementación equivalente en Python es [`nsp-check-python.pl`](./nsp-check-python.pl). Utiliza Azure CLI para la autenticación y las operaciones de Azure; requiere Python 3.9 o posterior y la extensión de Azure CLI `resource-graph`. Inicie sesión con `az login` y confirme que tiene acceso a la suscripción de destino antes de ejecutarla.
+
+El archivo `.pl` contiene código Python, por lo que debe ejecutarse con Python:
+
+```sh
+python3 ./nsp-check-python.pl \
+  --subscription-id "12345678-1234-1234-1234-123456789012"
+```
+
+Para analizar Cuentas de Storage específicas, use nombres separados por comas o espacios:
+
+```sh
+python3 ./nsp-check-python.pl \
+  --subscription-id "12345678-1234-1234-1234-123456789012" \
+  --storage-account-names storageaccount1,storageaccount2
+```
+
 ---
 
 ### Salida
