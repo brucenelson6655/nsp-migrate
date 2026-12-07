@@ -87,3 +87,18 @@ Este script se puede ejecutar de forma interactiva, lo que le permite aprobar ca
 ```
 
 ###### creado por: Bruce Nelson Databricks
+
+### Versión de Python
+
+La implementación equivalente en Python es [`nsp-migrate-python.pl`](./nsp-migrate-python.pl). Utiliza Azure CLI para la autenticación y las operaciones de Azure; requiere Python 3.9 o posterior y las extensiones de Azure CLI `resource-graph` y `nsp`. Inicie sesión con `az login` y confirme que tiene acceso a la suscripción de destino antes de ejecutarla.
+
+El archivo solicitado conserva la extensión `.pl`, pero contiene código Python; ejecútelo con Python:
+
+```sh
+python3 ./nsp-migrate-python.pl \
+  --subscription-id "<id de suscripción>" \
+  --resource-group "<nombre del grupo de recursos>" \
+  --azure-region "<región de Azure>"
+```
+
+El modo interactivo es el predeterminado. Use `--no-interactive` para el modo desatendido, `--dry-run-mode` para generar un informe sin realizar cambios, `--remove-serverless-service-endpoints` para quitar los endpoints de servicio coincidentes después de la asociación y `--storage-account-names cuenta1,cuenta2` para seleccionar cuentas específicas. Ejecute `--help` para ver todas las opciones.

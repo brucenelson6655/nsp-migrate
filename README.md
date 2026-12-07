@@ -86,4 +86,19 @@ This script can be run interactively which allows you to approve each change and
    ./nsp-migrate-script.ps1 -Subscription_Id "<subscription id>" -Resource_Group "<resource group name>" -Azure_Region "<azure region>" -Storage_Account_Names <storage account or comma seperated list of storeage accounts>
 ```
 
-###### created by: Bruce Nelson Databricks 
+###### created by: Bruce Nelson Databricks
+
+### Python version
+
+The equivalent Python implementation is [`nsp-migrate-python.pl`](./nsp-migrate-python.pl). It uses Azure CLI for authentication and Azure operations; Python 3.9+ and the `resource-graph` and `nsp` Azure CLI extensions are required. Sign in with `az login` and ensure the target subscription is accessible before running it.
+
+The requested `.pl` filename contains Python code, so invoke it with Python:
+
+```sh
+python3 ./nsp-migrate-python.pl \
+  --subscription-id "<subscription id>" \
+  --resource-group "<resource group name>" \
+  --azure-region "<azure region>"
+```
+
+Interactive mode is the default. Use `--no-interactive` for unattended operation, `--dry-run-mode` to report without making changes, `--remove-serverless-service-endpoints` to remove matching service endpoints after association, and `--storage-account-names account1,account2` to target specific accounts. Run with `--help` for all options.
