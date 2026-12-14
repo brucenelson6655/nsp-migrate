@@ -58,6 +58,23 @@ This powershell script automates the creation of a Network Security Perimeter (N
 #### Dry\_Run\_mode
 * (optional) Boolean flag to indicate whether to run the script in dry run mode, which will go through all the motions and log all the actions that would be taken, but will not actually perform any changes to the NSP associations or service endpoint removals. This is useful for testing and validation before running the script for real.
 
+#### Propagation\_Wait\_Seconds:
+* (optional) Seconds to wait after a new association has been verified and before legacy subnet rules are removed. Default 60.
+
+#### Verify\_Timeout\_Seconds:
+* (optional) How long to wait for a new association to show up as safe before the script treats it as failed. Default 120.
+
+#### Behavior and exit codes
+
+* Boolean parameters (`Interactive`, `Dry_Run_Mode`, `Remove_Serverless_ServiceEndpoints`, `Use_Global_Profile`) accept `true/false/1/0/yes/no`; any other value is rejected.
+* Legacy subnet rules are removed only after the association has been re-read and verified. If the association fails, nothing is removed; if a removal fails part-way, rules already removed are restored.
+* A storage account that is already in an NSP is checked, not assumed done. If its profile has no inbound `AzureDatabricksServerless` rule (or only another region's tag), it is in enforced mode, or its public network access is `SecuredByPerimeter`, it is listed as **manual action**: a storage account can be in only one NSP, so add the Databricks service tag to the existing NSP's profile yourself.
+* Accounts whose legacy rules have no effect (firewall default action Allow, or public network access Disabled) are skipped. Subnet rules that look like Databricks serverless but come from a subscription that is not in the script's list are reported for review and are never removed.
+* With `Remove_Serverless_ServiceEndpoints`, leftover legacy rules are also removed from accounts that were migrated by an earlier run.
+* Exit code: `0` nothing left to do, `1` manual action needed, `2` errors (a failed query or lookup is never reported as "nothing to do").
+
+See [tests/powershell](./tests/powershell/README.md) for the defects this fixes and the test results.
+
 ### Running this script : 
 
 You can run this script in the Azure portal cloud shell (powershell). When run without parameters it will prompt for the Subscription ID, resource group and region to use / create the NSP and profile for that specific subscription. 
